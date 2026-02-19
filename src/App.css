@@ -1,38 +1,428 @@
-.App {
-  text-align: center;
+/* استایل بی‌نظیر و فوق‌حرفه‌ای با فونت‌های بادکنکی */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Fredoka+One&family=Comfortaa:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: #0a0f1e;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* پس‌زمینه گرادینت تیره و شیک */
+body::before {
+  content: '';
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 30%, rgba(100, 108, 255, 0.08) 0%, transparent 30%),
+              radial-gradient(circle at 80% 70%, rgba(255, 120, 150, 0.08) 0%, transparent 35%),
+              radial-gradient(circle at 40% 80%, rgba(160, 120, 255, 0.08) 0%, transparent 40%),
+              radial-gradient(circle at 90% 20%, rgba(255, 200, 120, 0.08) 0%, transparent 30%);
+  z-index: 0;
+}
+
+/* اشکال هندسی شناور */
+.floating-shape {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 50%;
   pointer-events: none;
+  z-index: 0;
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.shape1 {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(100, 108, 255, 0.1) 0%, transparent 70%);
+  animation: floatShape 20s infinite;
 }
 
-.App-header {
-  background-color: #282c34;
+.shape2 {
+  width: 300px;
+  height: 300px;
+  bottom: -50px;
+  left: -50px;
+  background: radial-gradient(circle, rgba(255, 120, 150, 0.1) 0%, transparent 70%);
+  animation: floatShape 18s infinite reverse;
+}
+
+.shape3 {
+  width: 200px;
+  height: 200px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(160, 120, 255, 0.1) 0%, transparent 70%);
+  animation: floatShape 22s infinite;
+}
+
+@keyframes floatShape {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(2%, 3%) scale(1.05); }
+  50% { transform: translate(-2%, 1%) scale(0.95); }
+  75% { transform: translate(1%, -2%) scale(1.02); }
+}
+
+.App {
+  position: relative;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* هدر با دیزاین خاص */
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+}
+
+.header h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 5rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: transparent;
+  -webkit-text-stroke: 2px #6c7aff;
+  text-shadow: 
+    0 0 20px rgba(108, 122, 255, 0.3),
+    8px 8px 0 rgba(0, 0, 0, 0.2);
+  margin-bottom: 0.5rem;
+  transform: rotate(-2deg);
+  position: relative;
+  display: inline-block;
+}
+
+.header h1::before {
+  content: '✨ Week 1 Assignment ✨';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: #6c7aff;
+  -webkit-text-stroke: 0;
+  text-shadow: 2px 2px 0 #ff98a4;
+  opacity: 0.3;
+  transform: translate(5px, 5px);
+  z-index: -1;
+}
+
+.header h2 {
+  font-family: 'Comfortaa', cursive;
+  font-size: 1.8rem;
+  color: #8892b0;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #a8b2d1, #6c7aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: -0.5rem;
+}
+
+/* کانتینر اصلی با دیزاین جدید */
+.badge-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  perspective: 2000px;
+}
+
+/* استایل کارت بادکنکی و گوگولی */
+.badge {
+  background: rgba(22, 28, 46, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 60px 30px 60px 30px;
+  padding: 2.8rem 3.5rem;
+  min-width: 260px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 
+    0 20px 40px -15px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 0 30px rgba(108, 122, 255, 0.2);
+  transform-style: preserve-3d;
+  animation: bounceBadge 4s ease-in-out infinite;
+  animation-delay: calc(var(--order) * 0.2s);
+}
+
+/* انیمیشن بادکنکی */
+@keyframes bounceBadge {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg); 
+    border-radius: 60px 30px 60px 30px;
+  }
+  25% { 
+    transform: translateY(-12px) rotate(1deg); 
+    border-radius: 70px 40px 70px 40px;
+  }
+  50% { 
+    transform: translateY(5px) rotate(-0.5deg); 
+    border-radius: 50px 35px 50px 35px;
+  }
+  75% { 
+    transform: translateY(-5px) rotate(0.5deg); 
+    border-radius: 65px 25px 65px 25px;
+  }
+}
+
+.badge:hover {
+  transform: translateY(-20px) scale(1.05) rotate(1deg);
+  border-color: rgba(108, 122, 255, 0.3);
+  box-shadow: 
+    0 30px 50px -20px #000,
+    0 0 0 2px rgba(108, 122, 255, 0.3) inset,
+    0 0 40px rgba(108, 122, 255, 0.4);
+  background: rgba(26, 33, 55, 0.9);
+}
+
+/* افکت برق نرم */
+.badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 1s ease;
+  border-radius: inherit;
+  transform: skewX(-15deg);
+}
+
+.badge:hover::before {
+  left: 100%;
+}
+
+/* دکوریشن بادکنکی */
+.badge::after {
+  content: '⚡';
+  position: absolute;
+  top: -15px;
+  right: 20px;
+  font-size: 2rem;
+  opacity: 0;
+  transform: rotate(15deg);
+  transition: all 0.3s;
+  filter: drop-shadow(0 0 10px #6c7aff);
+}
+
+.badge:hover::after {
+  opacity: 1;
+  top: -25px;
+  right: 10px;
+}
+
+/* استایل لیبل - فونت بادکنکی */
+.label {
+  display: block;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 1.2rem;
+  color: #a8b2d1;
+  text-shadow: 
+    3px 3px 0 #0f1422,
+    5px 5px 0 rgba(108, 122, 255, 0.3);
+  position: relative;
+  z-index: 2;
+  transform: scale(1.1);
+  transition: all 0.3s;
+}
+
+.badge:hover .label {
+  color: #ffffff;
+  text-shadow: 
+    3px 3px 0 #0f1422,
+    5px 5px 0 #6c7aff,
+    0 0 20px rgba(108, 122, 255, 0.5);
+}
+
+/* استایل مقدار - فونت بادکنکی و گوگولی */
+.value {
+  display: block;
+  font-family: 'Fredoka One', cursive;
+  font-size: 4.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 
+    4px 4px 0 #0f1422,
+    8px 8px 0 #6c7aff,
+    12px 12px 0 rgba(255, 152, 164, 0.3);
+  position: relative;
+  z-index: 2;
+  letter-spacing: 2px;
+  transform: rotate(-1deg);
+  transition: all 0.3s;
+}
+
+.badge:hover .value {
+  text-shadow: 
+    4px 4px 0 #0f1422,
+    8px 8px 0 #6c7aff,
+    12px 12px 0 #ff98a4,
+    0 0 30px rgba(108, 122, 255, 0.8);
+  transform: rotate(0deg) scale(1.1);
+}
+
+/* دایره‌های دکوراتیو بادکنکی */
+.badge .deco-circle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(108, 122, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  z-index: 1;
+  transition: all 0.3s;
+}
+
+.badge:hover .deco-circle {
+  background: rgba(108, 122, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.deco-circle:nth-child(1) { top: 10px; left: 10px; width: 30px; height: 30px; }
+.deco-circle:nth-child(2) { top: 20px; right: 20px; width: 40px; height: 40px; }
+.deco-circle:nth-child(3) { bottom: 15px; left: 15px; width: 35px; height: 35px; }
+.deco-circle:nth-child(4) { bottom: 25px; right: 25px; width: 25px; height: 25px; }
+
+/* رنگ‌های مختلف برای هر بج */
+.badge[data-color="1"] { --badge-color: #6c7aff; }
+.badge[data-color="2"] { --badge-color: #ff98a4; }
+.badge[data-color="3"] { --badge-color: #a78bfa; }
+.badge[data-color="4"] { --badge-color: #7ac7c4; }
+
+.badge[data-color="1"] .value { text-shadow: 4px 4px 0 #0f1422, 8px 8px 0 #6c7aff, 12px 12px 0 rgba(255, 152, 164, 0.3); }
+.badge[data-color="2"] .value { text-shadow: 4px 4px 0 #0f1422, 8px 8px 0 #ff98a4, 12px 12px 0 rgba(108, 122, 255, 0.3); }
+.badge[data-color="3"] .value { text-shadow: 4px 4px 0 #0f1422, 8px 8px 0 #a78bfa, 12px 12px 0 rgba(255, 152, 164, 0.3); }
+.badge[data-color="4"] .value { text-shadow: 4px 4px 0 #0f1422, 8px 8px 0 #7ac7c4, 12px 12px 0 rgba(108, 122, 255, 0.3); }
+
+/* فوتر با دیزاین */
+.footer {
+  margin-top: 4rem;
+  text-align: center;
+  position: relative;
+}
+
+.footer p {
+  font-family: 'Comfortaa', cursive;
+  color: #4a5070;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 0.5rem;
 }
 
-.App-link {
-  color: #61dafb;
+.footer span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(108, 122, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c7aff;
+  font-size: 1.2rem;
+  animation: pulse 2s infinite;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* انیمیشن ورود فوق‌العاده */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(50px) rotate(-10deg);
   }
-  to {
-    transform: rotate(360deg);
+  60% {
+    opacity: 1;
+    transform: scale(1.1) translateY(-10px) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0);
+  }
+}
+
+.badge {
+  opacity: 0;
+  animation: popIn 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.badge:nth-child(1) { animation-delay: 0.1s; }
+.badge:nth-child(2) { animation-delay: 0.25s; }
+.badge:nth-child(3) { animation-delay: 0.4s; }
+.badge:nth-child(4) { animation-delay: 0.55s; }
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2.8rem;
+    -webkit-text-stroke: 1.5px #6c7aff;
+  }
+  
+  .header h2 {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+  
+  .badge-container {
+    gap: 1.5rem;
+  }
+  
+  .badge {
+    padding: 2rem 2.5rem;
+    min-width: 200px;
+  }
+  
+  .label {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+  
+  .value {
+    font-size: 3rem;
+  }
+  
+  .footer p {
+    font-size: 0.9rem;
   }
 }
